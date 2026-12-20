@@ -1,214 +1,293 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Phone, Send } from "lucide-react";
+import { Reveal } from "@/components/motion/Reveal";
+import { StudioSidebar } from "@/components/layout/StudioSidebar";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Instagram, Send } from "lucide-react";
-import { Reveal } from "@/components/site/Reveal";
+import { sendContactEmail } from "@/server/contact";
+import { STUDIO_INFO } from "@/data/studio";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://jitdesignstudio.in/contact" }],
     meta: [
-      { title: "Contact - JIT Design Studio, Pune" },
-      { name: "description", content: "Begin a conversation with JIT Design Studio. Visit us in Dhankawadi, Pune, or write to discuss your home." },
-      { property: "og:title", content: "Contact - JIT Design Studio" },
-      { property: "og:description", content: "Begin a project with our Pune interior design studio." },
+      { title: "Contact an Interior Designer in Pune | JIT Design Studio" },
+      {
+        name: "description",
+        content:
+          "Planning an interior design project in Pune? Contact JIT Design Studio in Dhankawadi by phone, email, WhatsApp or the enquiry form.",
+      },
+      { property: "og:title", content: "Contact an Interior Designer in Pune | JIT Design Studio" },
+      {
+        property: "og:description",
+        content: "Tell us about your space and what you'd like to change.",
+      },
     ],
   }),
   component: Contact,
 });
 
-const MAPS_EMBED =
-  "https://www.google.com/maps?q=Konark+Vihar+Sambhajinagar+Dhankawadi+Pune+411043&output=embed";
-
 function Contact() {
-  const [sent, setSent] = useState(false);
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+    website: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") || "");
-    const message = String(data.get("message") || "");
-    const subject = encodeURIComponent(`Project enquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n- ${name}`);
-    window.location.href = `mailto:contact@jitdesignstudios.com?subject=${subject}&body=${body}`;
-    setSent(true);
+    setIsSubmitting(true);
+    try {
+      const result = await sendContactEmail({ data: formData });
+      if (!result.success) throw new Error("Email delivery failed");
+      setEmailSent(true);
+      setSubmitted(true);
+    } catch {
+      const subject = encodeURIComponent(`Enquiry from ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\nMessage:\n${formData.message}`
+      );
+      setEmailSent(false);
+      setSubmitted(true);
+      window.location.href = `mailto:${STUDIO_INFO.email}?subject=${subject}&body=${body}`;
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const openWhatsApp = () => {
+    const message = encodeURIComponent(
+      `Hi, I'm ${formData.name}. ${formData.message || "I'd like to discuss a project with you."}`
+    );
+    window.open(`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (
     <>
+      {/* Hero Section */}
       <section className="relative pt-44 pb-20 md:pt-56 md:pb-28 bg-[color:var(--midnight)] text-ivory overflow-hidden">
         <div className="absolute inset-0 ambient-glow opacity-70" />
         <div className="absolute inset-0 grain pointer-events-none" />
         <div className="relative mx-auto max-w-[1300px] px-6 md:px-10 grid lg:grid-cols-12 gap-10">
           <Reveal className="lg:col-span-8">
-            <p className="eyebrow text-[color:var(--gold)]">Contact</p>
+            <p className="eyebrow text-[color:var(--gold)]">Let's Talk</p>
             <h1 className="mt-6 font-display text-5xl md:text-7xl leading-[1.02] text-balance">
-              Tell us about the home you keep
-              <em className="not-italic text-[color:var(--gold)]"> picturing.</em>
+              Start a conversation about
+              <em className="not-italic text-[color:var(--gold)]"> your home.</em>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-4 self-end">
             <p className="text-ivory/70 leading-relaxed font-light">
-              We reply to every note ourselves, usually within a working day. Visits to the studio
-              are by appointment so we can give you our full attention.
+              Tell us about the space, what you'd like to change and when you're hoping to
+              start. You can message, call or visit us in Dhankawadi.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="relative bg-ivory py-20 md:py-28">
+      {/* Contact Section */}
+      <section className="relative bg-ivory py-24 md:py-32">
         <div className="mx-auto max-w-[1300px] px-6 md:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Form */}
+          {/* Contact Form */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="relative bg-white shadow-[0_30px_80px_-40px_rgba(8,12,30,0.35)] ring-1 ring-[color:var(--charcoal)]/10">
-                <span className="pointer-events-none absolute -top-px -left-px h-8 w-8 border-t-2 border-l-2 border-[color:var(--gold)]" />
-                <span className="pointer-events-none absolute -top-px -right-px h-8 w-8 border-t-2 border-r-2 border-[color:var(--gold)]" />
-                <span className="pointer-events-none absolute -bottom-px -left-px h-8 w-8 border-b-2 border-l-2 border-[color:var(--gold)]" />
-                <span className="pointer-events-none absolute -bottom-px -right-px h-8 w-8 border-b-2 border-r-2 border-[color:var(--gold)]" />
+              {!submitted ? (
+                <div className="relative bg-white shadow-[0_30px_80px_-40px_rgba(8,12,30,0.35)] ring-1 ring-[color:var(--charcoal)]/10 p-8 md:p-12">
+                  {/* Gold Corner Decorations */}
+                  <span className="pointer-events-none absolute -top-px -left-px h-8 w-8 border-t-2 border-l-2 border-[color:var(--gold)]" />
+                  <span className="pointer-events-none absolute -top-px -right-px h-8 w-8 border-t-2 border-r-2 border-[color:var(--gold)]" />
+                  <span className="pointer-events-none absolute -bottom-px -left-px h-8 w-8 border-b-2 border-l-2 border-[color:var(--gold)]" />
+                  <span className="pointer-events-none absolute -bottom-px -right-px h-8 w-8 border-b-2 border-r-2 border-[color:var(--gold)]" />
 
-                <div className="p-8 md:p-12">
-                  <p className="eyebrow text-[color:var(--gold-deep)]">Enquiry</p>
-                  <h2 className="mt-3 font-display text-3xl md:text-4xl text-[color:var(--midnight)]">Begin a conversation</h2>
-                  <div className="gold-rule mt-5 w-12" />
-                  <p className="mt-6 text-charcoal/75 font-light leading-relaxed max-w-md">
-                    A few details help us prepare for our first chat. No obligation, only curiosity.
+                  <h2 className="font-display text-3xl text-[color:var(--midnight)]">
+                    Send us a message
+                  </h2>
+                  <p className="mt-3 text-charcoal/70 font-light">
+                    Or if you'd prefer a detailed project estimate,{" "}
+                    <Link
+                      to="/quote"
+                      className="text-[color:var(--gold-deep)] hover:text-[color:var(--gold)] underline underline-offset-2"
+                    >
+                      get a quote here
+                    </Link>
+                    .
                   </p>
 
-                  <form onSubmit={onSubmit} className="mt-10 grid gap-6">
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <Field name="name" label="Your Name" required />
-                      <Field name="email" label="Email" type="email" required />
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-6">
-                      <Field name="phone" label="Phone" type="tel" />
-                      <Field name="location" label="Project Location" />
+                  <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                    {/* Honeypot field for bots */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+                    <div>
+                      <label
+                        htmlFor="name"
+                        className="block text-sm font-medium text-[color:var(--royal)] mb-2"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border border-[color:var(--charcoal)]/20 focus:border-[color:var(--gold)] focus:ring-1 focus:ring-[color:var(--gold)] outline-none transition-colors"
+                      />
                     </div>
 
-                    <div>
-                      <p className="eyebrow text-charcoal/55 mb-3">Project Type</p>
-                      <div className="flex flex-wrap gap-2">
-                        {["Full Home", "Single Room", "Kitchen", "Bath", "Workspace", "Consultation"].map((t) => (
-                          <label key={t} className="cursor-pointer">
-                            <input type="radio" name="projectType" value={t} className="peer sr-only" defaultChecked={t === "Full Home"} />
-                            <span className="inline-block px-4 py-2 text-xs uppercase tracking-[0.2em] border border-[color:var(--charcoal)]/20 text-charcoal/70 hover:border-[color:var(--gold)] hover:text-[color:var(--midnight)] peer-checked:bg-[color:var(--midnight)] peer-checked:text-ivory peer-checked:border-[color:var(--midnight)] transition-all">
-                              {t}
-                            </span>
-                          </label>
-                        ))}
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-sm font-medium text-[color:var(--royal)] mb-2"
+                        >
+                          Email address
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          required
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 border border-[color:var(--charcoal)]/20 focus:border-[color:var(--gold)] focus:ring-1 focus:ring-[color:var(--gold)] outline-none transition-colors"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="phone"
+                          className="block text-sm font-medium text-[color:var(--royal)] mb-2"
+                        >
+                          Phone number
+                        </label>
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          required
+                          value={formData.phone}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 border border-[color:var(--charcoal)]/20 focus:border-[color:var(--gold)] focus:ring-1 focus:ring-[color:var(--gold)] outline-none transition-colors"
+                        />
                       </div>
                     </div>
 
                     <div>
-                      <p className="eyebrow text-charcoal/55 mb-3">Indicative Budget</p>
-                      <div className="flex flex-wrap gap-2">
-                        {["Under 15L", "15 to 30L", "30 to 60L", "60L to 1Cr", "1Cr +"].map((b) => (
-                          <label key={b} className="cursor-pointer">
-                            <input type="radio" name="budget" value={b} className="peer sr-only" />
-                            <span className="inline-block px-4 py-2 text-xs uppercase tracking-[0.2em] border border-[color:var(--charcoal)]/20 text-charcoal/70 hover:border-[color:var(--gold)] hover:text-[color:var(--midnight)] peer-checked:bg-[color:var(--gold)] peer-checked:text-[color:var(--midnight)] peer-checked:border-[color:var(--gold)] transition-all">
-                              {b}
-                            </span>
-                          </label>
-                        ))}
-                      </div>
+                      <label
+                        htmlFor="message"
+                        className="block text-sm font-medium text-[color:var(--royal)] mb-2"
+                      >
+                        What's on your mind?
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={5}
+                        required
+                        value={formData.message}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 border border-[color:var(--charcoal)]/20 focus:border-[color:var(--gold)] focus:ring-1 focus:ring-[color:var(--gold)] outline-none transition-colors resize-none"
+                        placeholder="Tell us a bit about your project, or ask us anything..."
+                      />
                     </div>
 
-                    <Field name="message" label="Tell us about your home" textarea />
-
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                      <p className="text-xs text-charcoal/55">
-                        Or write to{" "}
-                        <a className="link-underline text-[color:var(--royal)]" href="mailto:contact@jitdesignstudios.com">
-                          contact@jitdesignstudios.com
-                        </a>
-                      </p>
+                    <div className="flex flex-col sm:flex-row gap-4">
                       <motion.button
                         whileHover={{ y: -2 }}
                         whileTap={{ y: 0 }}
                         type="submit"
-                        className="group inline-flex items-center justify-center gap-3 bg-[color:var(--midnight)] px-8 py-4 text-xs uppercase tracking-[0.28em] text-ivory hover:bg-[color:var(--royal)] transition-colors"
+                        disabled={isSubmitting}
+                        className="flex-1 flex items-center justify-center gap-3 bg-[color:var(--midnight)] px-8 py-4 text-sm tracking-[0.18em] text-ivory hover:bg-[color:var(--royal)] transition-colors disabled:opacity-50"
                       >
-                        {sent ? "Opening your mail…" : "Send Enquiry"}
-                        <Send size={14} className="transition-transform group-hover:translate-x-1" />
+                        <Send size={16} />
+                        <span>{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
+                      </motion.button>
+
+                      <motion.button
+                        whileHover={{ y: -2 }}
+                        whileTap={{ y: 0 }}
+                        type="button"
+                        onClick={openWhatsApp}
+                        className="flex-1 flex items-center justify-center gap-3 bg-[color:var(--gold)] px-8 py-4 text-sm tracking-[0.18em] text-[color:var(--midnight)] hover:bg-[color:var(--gold-deep)] transition-colors"
+                      >
+                        <Phone size={16} />
+                        <span>WHATSAPP US</span>
                       </motion.button>
                     </div>
+
+                    <p className="text-xs text-charcoal/50 font-light">
+                      We send your message directly. If email delivery is unavailable,
+                      your email client will open with a pre-filled draft.
+                    </p>
                   </form>
                 </div>
-              </div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="relative bg-white shadow-[0_30px_80px_-40px_rgba(8,12,30,0.35)] ring-1 ring-[color:var(--charcoal)]/10 p-8 md:p-12 text-center"
+                >
+                  {/* Gold Corner Decorations */}
+                  <span className="pointer-events-none absolute -top-px -left-px h-8 w-8 border-t-2 border-l-2 border-[color:var(--gold)]" />
+                  <span className="pointer-events-none absolute -top-px -right-px h-8 w-8 border-t-2 border-r-2 border-[color:var(--gold)]" />
+                  <span className="pointer-events-none absolute -bottom-px -left-px h-8 w-8 border-b-2 border-l-2 border-[color:var(--gold)]" />
+                  <span className="pointer-events-none absolute -bottom-px -right-px h-8 w-8 border-b-2 border-r-2 border-[color:var(--gold)]" />
+
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.2, type: "spring" }}
+                    className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[color:var(--gold)]/10 mb-6"
+                  >
+                    <Send size={32} className="text-[color:var(--gold-deep)]" />
+                  </motion.div>
+
+                  <h3 className="font-display text-3xl text-[color:var(--midnight)]">
+                    {emailSent ? "Message sent" : "Email draft ready"}
+                  </h3>
+                  <p className="mt-4 text-charcoal/75 font-light leading-relaxed">
+                    {emailSent
+                      ? "We've received your message and will be in touch."
+                      : "Please send the pre-filled draft in your email client. If it didn't open, you can reach us on WhatsApp or call us directly."}
+                  </p>
+
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="mt-8 text-sm text-[color:var(--gold-deep)] hover:text-[color:var(--gold)] underline underline-offset-2"
+                  >
+                    Send another message
+                  </button>
+                </motion.div>
+              )}
             </Reveal>
           </div>
 
-          {/* Details */}
+          {/* Studio Details Sidebar */}
           <Reveal delay={0.15} className="lg:col-span-5">
-            <div className="bg-[color:var(--midnight)] text-ivory p-8 md:p-12 relative overflow-hidden">
-              <div className="absolute inset-0 ambient-glow opacity-60" />
-              <div className="relative">
-                <p className="eyebrow text-[color:var(--gold)]">The Studio</p>
-                <h3 className="mt-4 font-display text-3xl">Visit us in Dhankawadi</h3>
-                <div className="gold-rule mt-5 w-12" />
-                <ul className="mt-8 space-y-5 text-sm">
-                  <li className="flex items-start gap-4">
-                    <MapPin size={16} className="text-[color:var(--gold)] mt-1 shrink-0" />
-                    <span className="text-ivory/85 leading-relaxed">
-                      Pune – Satara Rd, Konark Vihar, Sambhajinagar, Dhankawadi, Pune, Maharashtra 411043
-                    </span>
-                  </li>
-                  <li>
-                    <a href="tel:+919657339991" className="flex items-center gap-4 text-ivory/85 hover:text-[color:var(--gold)] transition-colors">
-                      <Phone size={16} className="text-[color:var(--gold)]" /> +91 96573 39991
-                    </a>
-                  </li>
-                  <li>
-                    <a href="mailto:contact@jitdesignstudios.com" className="flex items-center gap-4 text-ivory/85 hover:text-[color:var(--gold)] transition-colors">
-                      <Mail size={16} className="text-[color:var(--gold)]" /> contact@jitdesignstudios.com
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.instagram.com/jit_design_studio/" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-ivory/85 hover:text-[color:var(--gold)] transition-colors">
-                      <Instagram size={16} className="text-[color:var(--gold)]" /> @jit_design_studio
-                    </a>
-                  </li>
-                </ul>
-
-                <div className="gold-rule mt-10 opacity-40" />
-                <p className="mt-8 eyebrow text-[color:var(--gold)]/85">Studio Hours</p>
-                <p className="mt-3 text-ivory/80 text-sm leading-relaxed font-light">
-                  Mon - Sat · 10:30 am – 7:30 pm<br />
-                  Sun · By appointment
-                </p>
-              </div>
-            </div>
-
-            <div className="relative aspect-[4/3] mt-8 overflow-hidden ring-1 ring-[color:var(--gold)]/30">
-              <iframe
-                title="Map to JIT Design Studio"
-                src={MAPS_EMBED}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full grayscale-[0.3] contrast-110"
-              />
-              <div className="pointer-events-none absolute inset-0 mix-blend-multiply bg-[color:var(--royal)]/10" />
-            </div>
+            <StudioSidebar />
           </Reveal>
         </div>
       </section>
     </>
-  );
-}
-
-function Field({
-  name, label, type = "text", textarea = false, required = false,
-}: { name: string; label: string; type?: string; textarea?: boolean; required?: boolean }) {
-  const cls =
-    "peer w-full bg-transparent border-b border-[color:var(--charcoal)]/25 pt-6 pb-3 text-[color:var(--midnight)] focus:outline-none focus:border-[color:var(--gold-deep)] transition-colors placeholder-transparent";
-  return (
-    <label className="relative block">
-      {textarea ? (
-        <textarea name={name} rows={4} placeholder={label} required={required} className={cls} />
-      ) : (
-        <input name={name} type={type} placeholder={label} required={required} className={cls} />
-      )}
-      <span className="pointer-events-none absolute left-0 top-1 eyebrow !text-[0.6rem] text-charcoal/55 transition-all peer-placeholder-shown:top-7 peer-placeholder-shown:!text-sm peer-placeholder-shown:!tracking-normal peer-placeholder-shown:normal-case peer-placeholder-shown:text-charcoal/45 peer-focus:top-1 peer-focus:!text-[0.6rem] peer-focus:!tracking-[0.28em] peer-focus:uppercase peer-focus:text-[color:var(--gold-deep)]">
-        {label}
-      </span>
-    </label>
   );
 }

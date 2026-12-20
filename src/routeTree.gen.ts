@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -24,6 +25,11 @@ const StudioRoute = StudioRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuoteRoute = QuoteRouteImport.update({
+  id: '/quote',
+  path: '/quote',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/portfolio': typeof PortfolioRoute
+  '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/portfolio': typeof PortfolioRoute
+  '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
 }
@@ -69,20 +77,36 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/portfolio': typeof PortfolioRoute
+  '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/faq' | '/portfolio' | '/services' | '/studio'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/faq'
+    | '/portfolio'
+    | '/quote'
+    | '/services'
+    | '/studio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/faq' | '/portfolio' | '/services' | '/studio'
+  to:
+    | '/'
+    | '/contact'
+    | '/faq'
+    | '/portfolio'
+    | '/quote'
+    | '/services'
+    | '/studio'
   id:
     | '__root__'
     | '/'
     | '/contact'
     | '/faq'
     | '/portfolio'
+    | '/quote'
     | '/services'
     | '/studio'
   fileRoutesById: FileRoutesById
@@ -92,6 +116,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   PortfolioRoute: typeof PortfolioRoute
+  QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRoute
   StudioRoute: typeof StudioRoute
 }
@@ -110,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quote': {
+      id: '/quote'
+      path: '/quote'
+      fullPath: '/quote'
+      preLoaderRoute: typeof QuoteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -148,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   PortfolioRoute: PortfolioRoute,
+  QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRoute,
   StudioRoute: StudioRoute,
 }

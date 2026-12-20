@@ -1,18 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Reveal } from "@/components/site/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { ArrowUpRight, Expand } from "lucide-react";
-import { IMG, GALLERY } from "@/lib/images";
-import { ProjectLightbox, type LightboxProject } from "@/components/site/ProjectLightbox";
+import { IMG, FULL } from "@/lib/images";
+import { ProjectLightbox, type LightboxProject } from "@/components/portfolio/ProjectLightbox";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://jitdesignstudio.in/portfolio" }],
     meta: [
-      { title: "Portfolio - JIT Design Studio, Pune" },
-      { name: "description", content: "A selection of contemporary Indian interiors - apartments, residences, kitchens and bath sanctuaries crafted by JIT Design Studio." },
-      { property: "og:title", content: "Portfolio - JIT Design Studio" },
-      { property: "og:description", content: "Selected interior projects from Pune." },
+      { title: "Interior Design Portfolio in Pune | JIT Design Studio" },
+      { name: "description", content: "Browse JIT Design Studio's Pune interior design portfolio, including a salon and residential spaces. Open each gallery for more photos." },
+      { property: "og:title", content: "Interior Design Portfolio in Pune | JIT Design Studio" },
+      { property: "og:description", content: "Browse our salon and home interior galleries from Pune." },
       { property: "og:image", content: IMG.hero },
     ],
   }),
@@ -22,15 +23,39 @@ export const Route = createFileRoute("/portfolio")({
 type Project = LightboxProject & { cover: string; ratio: string };
 
 const PROJECTS: Project[] = [
-  { cover: IMG.hero,    title: "Arched at Golden Hour",  place: "Baner · Pune",          year: "2024", tag: "Residence",   description: "A four-bedroom home built around a single arched window and the way the late sun pours through it.",  images: GALLERY.arched,  ratio: "aspect-[4/5]" },
-  { cover: IMG.bedroom, title: "The Indigo Suite",       place: "Wakad · Pune",          year: "2024", tag: "Bedroom",     description: "A moody master suite layered in indigo, brass and warm linen.",                                       images: GALLERY.indigo,  ratio: "aspect-[4/5]" },
-  { cover: IMG.kitchen, title: "Brass & Midnight",       place: "Aundh · Pune",          year: "2025", tag: "Kitchen",     description: "A working chef's kitchen, kept calm by hand-finished brass and a deep midnight palette.",            images: GALLERY.brass,   ratio: "aspect-[4/5]" },
-  { cover: IMG.foyer,   title: "A Quiet Welcome",        place: "Kothrud · Pune",        year: "2023", tag: "Foyer",       description: "An entry sequence designed to slow you down - stone underfoot, soft light overhead.",                images: GALLERY.foyer,   ratio: "aspect-[4/5]" },
-  { cover: IMG.dining,  title: "House of Long Suppers",  place: "Kothrud · Pune",        year: "2024", tag: "Dining",      description: "A dining room built for four-hour dinners, with layered light and a single long oak table.",         images: GALLERY.suppers, ratio: "aspect-[4/5]" },
-  { cover: IMG.nook,    title: "The Reading Alcove",     place: "Sahakar Nagar · Pune",  year: "2023", tag: "Library",     description: "A quiet alcove carved out of an unused bay window, lined in walnut and morning light.",              images: GALLERY.alcove,  ratio: "aspect-[4/5]" },
-  { cover: IMG.bath,      title: "Zellige & Stone",        place: "Bavdhan · Pune",        year: "2025", tag: "Bath",        description: "A monastic bath in zellige, kota stone and aged brass.",                                              images: GALLERY.zellige, ratio: "aspect-[4/5]" },
-  { cover: IMG.workspace, title: "The Quiet Atelier",      place: "Viman Nagar · Pune",    year: "2024", tag: "Workspace",   description: "A home studio for a writer, designed for long mornings of focus and slow afternoons of light.",     images: GALLERY.atelier, ratio: "aspect-[4/5]" },
-  { cover: IMG.living,    title: "Veranda Light",          place: "NIBM · Pune",           year: "2025", tag: "Living",      description: "A west-facing living room reworked around a wide veranda, layered in linen, rattan and old teak.",   images: GALLERY.veranda, ratio: "aspect-[4/5]" },
+  // REAL PROJECT 1 - Salon
+  {
+    cover: IMG.image26,
+    title: "The Beauty Salon",
+    place: "Pune",
+    year: "2025",
+    tag: "Commercial",
+    description: "A Pune salon with warm lighting, mirrors and room for clients and staff to move comfortably.",
+    images: [FULL.image01, FULL.image02, FULL.image03, FULL.image04, FULL.image05, FULL.image06, FULL.image07, FULL.image08, FULL.image25, FULL.image26, FULL.image27, FULL.image28],
+    ratio: "aspect-[4/5]"
+  },
+  // REAL PROJECT 2 - Full Home
+  {
+    cover: IMG.image32,
+    title: "Full Home Interior",
+    place: "Pune",
+    year: "2024",
+    tag: "Residence",
+    description: "A Pune home with living areas and private rooms planned as one connected interior.",
+    images: [FULL.image32, FULL.image31, FULL.image30, FULL.image24, FULL.image21, FULL.image19, FULL.image15, FULL.image09],
+    ratio: "aspect-[4/5]"
+  },
+  // PROJECT 3
+  {
+    cover: IMG.image16,
+    title: "Contemporary Living",
+    place: "Pune",
+    year: "2024",
+    tag: "Residence",
+    description: "Living spaces in Pune with warm finishes and a straightforward, comfortable layout.",
+    images: [FULL.image16, FULL.image17],
+    ratio: "aspect-[4/5]"
+  },
 ];
 
 function Portfolio() {
@@ -46,13 +71,13 @@ function Portfolio() {
           <Reveal className="lg:col-span-8">
             <p className="eyebrow text-[color:var(--gold)]">The Portfolio</p>
             <h1 className="mt-6 font-display text-5xl md:text-7xl leading-[1.02] text-balance">
-              Quiet, cinematic Indian homes - <em className="not-italic shimmer-text">told one room at a time.</em>
+              See how each space <em className="not-italic shimmer-text">came together.</em>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-4 self-end">
             <p className="text-ivory/70 leading-relaxed font-light">
-              A small, evolving archive of homes designed for modern families across Pune. Tap any
-              project to step inside its full gallery.
+              Browse our Pune interiors, from homes to a salon. Open a project to see more of
+              the rooms, finishes and details.
             </p>
           </Reveal>
         </div>
@@ -75,8 +100,8 @@ function Portfolio() {
           <Reveal>
             <p className="eyebrow text-[color:var(--gold)]">Looking ahead</p>
             <h2 className="mt-6 font-display text-4xl md:text-6xl text-balance">
-              Could the next page of this portfolio be
-              <em className="not-italic shimmer-text"> your home?</em>
+              Have a space in mind?
+              <em className="not-italic shimmer-text"> Let's talk about it.</em>
             </h2>
             <Link to="/contact" className="mt-10 inline-flex items-center gap-3 bg-[color:var(--gold)] px-8 py-4 text-xs uppercase tracking-[0.28em] text-[color:var(--midnight)] hover:bg-ivory transition-colors">
               Start a project <ArrowUpRight size={16} />
@@ -105,6 +130,7 @@ function ProjectTile({ p, index, onOpen }: { p: Project; index: number; onOpen: 
         src={p.cover}
         alt={p.title}
         loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-[1.08]"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:var(--midnight)] via-[color:var(--midnight)]/30 to-transparent opacity-90" />

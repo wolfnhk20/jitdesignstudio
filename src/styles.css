@@ -2,8 +2,6 @@
 @source "../src";
 @import "tw-animate-css";
 
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Montserrat:wght@300;400;500;600;700&display=swap");
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -217,4 +215,11 @@
     to   { clip-path: inset(0 0 0 0); }
   }
   .mask-reveal { animation: mask-reveal 1.4s cubic-bezier(0.86,0,0.07,1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .shimmer-text, .drift-slow, .marquee-track, .pulse-ring, .mask-reveal {
+    animation: none;
+  }
 }

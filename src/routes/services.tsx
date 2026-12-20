@@ -1,17 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Reveal } from "@/components/site/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { ArrowUpRight, Compass, Hammer, Sparkles, Home as HomeIcon } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { IMG } from "@/lib/images";
+import { IMG, unsplashSrcSet } from "@/lib/images";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://jitdesignstudio.in/services" }],
     meta: [
-      { title: "Services - JIT Design Studio, Pune" },
-      { name: "description", content: "Full-home interiors, turnkey apartment design, kitchen and bath, and consultation services for homeowners across Pune." },
-      { property: "og:title", content: "Services - JIT Design Studio" },
-      { property: "og:description", content: "Considered interior design services for modern Indian homes." },
+      { title: "Home Interior Design Services in Pune | JIT Design Studio" },
+      { name: "description", content: "Explore full home interior design, kitchens, wardrobes, bedrooms and bathrooms by JIT Design Studio in Pune. See how we plan and deliver a project." },
+      { property: "og:title", content: "Home Interior Design Services in Pune | JIT Design Studio" },
+      { property: "og:description", content: "From full homes to kitchens and bathrooms, see how we work with you on an interior design project." },
     ],
   }),
   component: Services,
@@ -21,63 +22,63 @@ const SERVICES = [
   {
     no: "01",
     title: "Full Home Interiors",
-    img: IMG.dining,
-    tagline: "From bare shell to first evening tea.",
+    img: IMG.servDining,
+    tagline: "For the whole home",
     summary:
-      "Turnkey design and execution for apartments and independent homes - layout reimagination to the last brass handle.",
-    bullets: ["Concept & moodboards", "Custom millwork", "Lighting choreography", "Project management"],
+      "From the first floor plan to the final site decisions, we plan rooms that work together and make sense for your day-to-day life.",
+    bullets: ["Layouts & concepts", "Custom cabinetry", "Lighting plans", "Project coordination"],
     icon: HomeIcon,
   },
   {
     no: "02",
     title: "Kitchens & Wardrobes",
-    img: IMG.kitchen,
-    tagline: "Joinery designed around your rituals.",
+    img: IMG.image24,
+    tagline: "Storage that earns its space",
     summary:
-      "Bespoke modular kitchens and walk-ins designed around the way your family actually cooks, dresses and lives.",
-    bullets: ["Bespoke modular kitchens", "Walk-ins & wardrobes", "Hardware curation", "Lifetime servicing"],
+      "We plan kitchens around how you cook and wardrobes around what you own. The layout, storage and hardware all matter.",
+    bullets: ["Kitchen layouts", "Walk-ins & wardrobes", "Cabinet hardware", "Storage planning"],
     icon: Hammer,
   },
   {
     no: "03",
-    title: "Bedrooms & Sanctuaries",
-    img: IMG.bedroom,
-    tagline: "The rooms you return to.",
+    title: "Bedrooms & Private Rooms",
+    img: IMG.image19,
+    tagline: "Space to unwind",
     summary:
-      "Personal rooms designed for slow mornings, soft evenings and the quiet rituals you keep coming home to.",
-    bullets: ["Master & guest suites", "Children's rooms", "Wellness corners", "Layered lighting"],
+      "A bedroom should feel restful and fit the practical parts of your day. We plan the furniture, storage and lighting together.",
+    bullets: ["Main & guest bedrooms", "Children's rooms", "Furniture layouts", "Layered lighting"],
     icon: Sparkles,
   },
   {
     no: "04",
     title: "Bath & Wet Areas",
-    img: IMG.bath,
-    tagline: "The everyday, made ritual.",
+    img: IMG.servBath,
+    tagline: "Built for daily use",
     summary:
-      "Atmospheric bathrooms - stone, brass, soft light - that turn the smallest moments into something worth pausing for.",
+      "We work through the layout, lighting, fittings and finishes so the bathroom feels good to use and easy to maintain.",
     bullets: ["Material sourcing", "Fixture design", "Waterproofing oversight", "Custom vanities"],
     icon: Compass,
   },
 ];
 
 const PROCESS = [
-  ["Conversation", "We meet over chai. We listen more than we speak."],
-  ["Brief & Site", "Site visits, light study, family rituals decoded."],
-  ["Concept", "Mood, material palette, the soul of the home in one room."],
-  ["Drawing", "Joinery, electrical, lighting choreography - every line."],
-  ["Make", "Trusted craftsmen, daily site presence, weekly walkthroughs."],
-  ["Move-in", "We style the first evening. You live the rest."],
+  ["Conversation", "Tell us about the space, the people using it and the problems you want to solve."],
+  ["Brief & Site", "We visit, measure and agree on what the project needs to include."],
+  ["Concept", "You review layouts, references and material ideas before details are fixed."],
+  ["Drawing", "We prepare the drawings needed to make and install the design."],
+  ["Make", "The design takes shape on site, with decisions and progress shared along the way."],
+  ["Move-in", "We check the finished space together and help you settle in."],
 ] as const;
 
 const MARQUEE = [
-  "Bespoke",
+  "Full homes",
   "Crafted in Pune",
-  "Cinematic",
+  "Kitchens",
   "Turnkey",
-  "Hand-drawn",
-  "Considered",
-  "Warm",
-  "Heirloom",
+  "Wardrobes",
+  "Bedrooms",
+  "Bathrooms",
+  "Everyday living",
 ];
 
 function Services() {
@@ -94,7 +95,7 @@ function Services() {
         className="relative min-h-[92svh] flex items-end pt-36 pb-20 md:pt-44 md:pb-28 bg-[color:var(--midnight)] text-ivory overflow-hidden"
       >
         <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0">
-          <img src={IMG.detail2} alt="" className="h-full w-full object-cover opacity-35" />
+          <img src={IMG.detail2} srcSet={unsplashSrcSet(IMG.detail2)} sizes="100vw" alt="" className="h-full w-full object-cover opacity-35" fetchPriority="high" decoding="async" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--midnight)]/70 via-[color:var(--midnight)]/80 to-[color:var(--midnight)]" />
         <div className="absolute inset-0 ambient-glow opacity-70" />
@@ -102,24 +103,24 @@ function Services() {
 
         <div className="relative mx-auto max-w-[1400px] w-full px-6 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
           <Reveal className="lg:col-span-8">
-            <p className="eyebrow text-[color:var(--gold)]">Services · Vol. I</p>
+            <p className="eyebrow text-[color:var(--gold)]">Our Services</p>
             <h1 className="mt-7 font-display text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[6rem] leading-[0.98] text-balance">
-              <span className="block text-[color:var(--champagne)]">An intimate</span>
-              <span className="block text-[color:var(--champagne)]">practice. A handful</span>
-              <span className="block">of services -</span>
-              <span className="block shimmer-text italic">obsessively considered.</span>
+              <span className="block text-[color:var(--champagne)]">From one room{" "}</span>
+              <span className="block text-[color:var(--champagne)]">to the whole home,{" "}</span>
+              <span className="block">let's make it{" "}</span>
+              <span className="block shimmer-text italic">work for you.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.2} className="lg:col-span-4">
             <div className="gold-rule w-16 mb-6" />
             <p className="text-ivory/80 text-base md:text-lg font-light leading-relaxed">
-              We don't sell packages. We design homes - slowly, end to end, by people who care
-              what your morning kitchen looks like and how the evening light falls in your hallway.
+              Need a kitchen with more room to cook, a bedroom with proper storage, or a plan for
+              the whole home? We start with what isn't working and build from there.
             </p>
             <div className="mt-8 flex items-center gap-6 text-[0.62rem] uppercase tracking-[0.32em] text-ivory/60">
-              <span><span className="text-[color:var(--gold)] font-display text-base">06</span> Homes / Year</span>
+              <span><span className="text-[color:var(--gold)] font-display text-base">04</span> Services</span>
               <span className="h-3 w-px bg-ivory/20" />
-              <span><span className="text-[color:var(--gold)] font-display text-base">12</span> Yrs</span>
+              <span><span className="text-[color:var(--gold)] font-display text-base">06</span> Steps</span>
             </div>
           </Reveal>
         </div>
@@ -152,7 +153,7 @@ function Services() {
           <Reveal>
             <p className="eyebrow text-[color:var(--gold)]">How a Project Unfolds</p>
             <h2 className="mt-5 font-display text-4xl md:text-6xl lg:text-7xl max-w-3xl text-balance text-[color:var(--champagne)]">
-              A calm, six-act process. <em className="not-italic shimmer-text">No surprises.</em>
+              A clear path from idea to <em className="not-italic shimmer-text">finished space.</em>
             </h2>
           </Reveal>
 
@@ -195,26 +196,26 @@ function Services() {
           <Reveal>
             <p className="eyebrow">Engagement</p>
             <h2 className="mt-4 font-display text-4xl md:text-5xl text-[color:var(--midnight)] max-w-2xl text-balance">
-              Three ways to begin a conversation.
+              Ways to work with us.
             </h2>
           </Reveal>
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {[
-              { name: "Consultation", price: "₹ 25,000", note: "Per session", lines: ["2-hour studio visit", "Concept direction", "Vendor recommendations"] },
-              { name: "Single Room", price: "₹ 1,800/sqft", note: "Onwards", lines: ["End-to-end design", "Custom millwork", "Styling & handover"], featured: true },
-              { name: "Full Home", price: "Bespoke", note: "On invitation", lines: ["Turnkey execution", "Daily site presence", "Concierge sourcing"] },
+              { name: "Consultation", price: "By scope", note: "Discuss before booking", lines: ["Studio or site visit", "Concept direction", "Next steps"] },
+              { name: "Single Room", price: "By room", note: "Quoted after brief", lines: ["Room layout", "Custom cabinetry", "Materials & finishes"], featured: true },
+              { name: "Full Home", price: "By home", note: "Quoted after brief", lines: ["Whole-home plan", "Material selection", "Site coordination"] },
             ].map((t) => (
               <Reveal key={t.name}>
                 <motion.div
                   whileHover={{ y: -8 }}
                   transition={{ duration: 0.7, ease: [0.16, 0.84, 0.24, 1] }}
-                  className={`relative h-full p-8 md:p-10 border ${t.featured ? "bg-[color:var(--midnight)] text-ivory border-[color:var(--gold)]/50 gold-glow" : "bg-white border-[color:var(--midnight)]/10"}`}
+                  className={`relative h-full p-8 md:p-6 xl:p-10 border ${t.featured ? "bg-[color:var(--midnight)] text-ivory border-[color:var(--gold)]/50 gold-glow" : "bg-white border-[color:var(--midnight)]/10"}`}
                 >
-                  {t.featured && <span className="absolute -top-3 left-8 bg-[color:var(--gold)] text-[color:var(--midnight)] text-[0.6rem] tracking-[0.3em] uppercase px-3 py-1">Most Chosen</span>}
+                  {t.featured && <span className="absolute -top-3 left-8 bg-[color:var(--gold)] text-[color:var(--midnight)] text-[0.6rem] tracking-[0.3em] uppercase px-3 py-1">One-room project</span>}
                   <p className={`eyebrow ${t.featured ? "text-[color:var(--gold)]" : ""}`}>{t.name}</p>
-                  <div className="mt-6 flex items-baseline gap-3">
-                    <span className={`font-display text-4xl md:text-5xl ${t.featured ? "text-[color:var(--champagne)]" : "text-[color:var(--midnight)]"}`}>{t.price}</span>
+                  <div className="mt-6 flex flex-wrap items-baseline gap-3">
+                    <span className={`font-display text-4xl md:text-2xl lg:text-3xl xl:text-5xl break-words ${t.featured ? "text-[color:var(--champagne)]" : "text-[color:var(--midnight)]"}`}>{t.price}</span>
                     <span className={`text-xs uppercase tracking-[0.2em] ${t.featured ? "text-ivory/55" : "text-charcoal/60"}`}>{t.note}</span>
                   </div>
                   <div className="gold-rule mt-6 w-12" />
@@ -241,7 +242,7 @@ function Services() {
           <Reveal>
             <p className="eyebrow text-[color:var(--gold)]">Begin</p>
             <h2 className="mt-5 font-display text-4xl md:text-6xl text-balance text-[color:var(--champagne)]">
-              The right home begins with the <em className="not-italic shimmer-text">right conversation</em>.
+              Tell us about the space <em className="not-italic shimmer-text">you have in mind</em>.
             </h2>
             <Link to="/contact" className="mt-12 inline-flex items-center gap-3 bg-[color:var(--gold)] px-8 py-4 text-xs uppercase tracking-[0.28em] text-[color:var(--midnight)] hover:bg-ivory transition-colors hover-rise">
               Schedule a Consultation <ArrowUpRight size={16} />
@@ -279,8 +280,11 @@ function ServiceChapter({ s, flipped }: { s: typeof SERVICES[number]; flipped: b
           <Link to="/portfolio" className="group block relative overflow-hidden aspect-[5/4] bg-[color:var(--royal)]">
             <motion.img
               src={s.img}
+              srcSet={unsplashSrcSet(s.img)}
+              sizes="(min-width: 1024px) 55vw, 100vw"
               alt={s.title}
               loading="lazy"
+              decoding="async"
               animate={{ scale: hover ? 1.06 : 1 }}
               transition={{ duration: 1.6, ease: [0.16, 0.84, 0.24, 1] }}
               className="absolute inset-0 h-full w-full object-cover"

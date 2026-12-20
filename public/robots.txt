@@ -1,0 +1,6 @@
+# JIT Design Studio - Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://jitdesignstudio.in/sitemap.xml
