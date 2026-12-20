@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "Which areas in Pune do you work in?",
-    a: "Our studio is in Dhankawadi (South Pune) and we take on residential and commercial projects across Pune—including Bibwewadi, Katraj, Sahakarnagar, Kothrud, Kondhwa, NIBM, Koregaon Park, Kalyani Nagar, Baner, Balewadi, Aundh, Wakad, Viman Nagar, Kharadi, Hadapsar, and PCMC.",
+    a: "Our studio is in Dhankawadi (South Pune) and we take on residential and commercial projects across Pune, including Bibwewadi, Katraj, Sahakarnagar, Kothrud, Kondhwa, NIBM, Koregaon Park, Kalyani Nagar, Baner, Balewadi, Aundh, Wakad, Viman Nagar, Kharadi, Hadapsar, and PCMC.",
   },
   {
     q: "How is a project estimate worked out?",

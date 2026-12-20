@@ -32,18 +32,18 @@ const nook = IMG.nook;
 const PILLARS = [
   {
     no: "01",
-    title: "End-to-End Turnkey",
-    desc: "From spatial drawings and material selection to site supervision and final handover.",
+    title: "Design to handover",
+    desc: "Layouts, material choices, site checks, and final walkthrough.",
   },
   {
     no: "02",
-    title: "Bespoke Joinery & Light",
-    desc: "Custom storage, sculpted wall paneling, Mandirs, and layered warm lighting tailored to your rooms.",
+    title: "Custom joinery and light",
+    desc: "Built-in storage, wall panels, Mandirs, and warm evening lighting.",
   },
   {
     no: "03",
-    title: "Transparent Scope",
-    desc: "Clear estimates and honest conversations before carpentry, stone, or electrical work begins.",
+    title: "Clear budgets upfront",
+    desc: "Realistic estimates before carpentry or electrical work starts.",
   },
 ];
 
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "JIT Design Studio by Abhijeet & Anjali Raut designs homes, kitchens and commercial interiors in Pune. Read real case studies and get a preliminary estimate.",
+          "JIT Design Studio by Abhijeet & Anjali Raut designs homes, kitchens and commercial interiors in Pune. Browse real projects and get a quote.",
       },
       {
         property: "og:title",
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Homes and boutique commercial spaces crafted around real daily life in Pune.",
+          "Homes, kitchens and commercial spaces designed around daily life in Pune.",
       },
       { property: "og:image", content: hero },
     ],
@@ -79,14 +79,14 @@ function Home() {
     offset: ["start start", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const blurOpacity = useTransform(scrollYProgress, [0, 1], [0.45, 0.85]);
+  const blurOpacity = useTransform(scrollYProgress, [0, 1], [0.82, 0.96]);
 
   const [activeCraftIdx, setActiveCraftIdx] = useState<number | null>(null);
 
   const craftLightboxProject: LightboxProject = {
-    title: "The Details That Stay With You",
+    title: "Craft Details",
     place: "Pune",
-    year: "2024 – 2025",
+    year: "2024 - 2025",
     tag: "Craft Details",
     images: CRAFT_DETAILS.map((item) => item.full),
   };
@@ -103,7 +103,7 @@ function Home() {
             src={hero}
             srcSet={unsplashSrcSet(hero)}
             sizes="100vw"
-            alt="Warm contemporary living room interior representing JIT Design Studio in Pune"
+            alt="Warm living room interior by JIT Design Studio in Pune"
             className="h-full w-full object-cover"
             width={1920}
             height={1280}
@@ -114,53 +114,53 @@ function Home() {
         </motion.div>
         <motion.div
           style={{ opacity: blurOpacity }}
-          className="absolute inset-0 bg-gradient-to-b from-[color:var(--midnight)]/85 via-[color:var(--midnight)]/55 to-[color:var(--midnight)]"
+          className="absolute inset-0 bg-gradient-to-b from-[color:var(--midnight)]/80 via-[color:var(--midnight)]/65 to-[color:var(--midnight)]/95"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--midnight)]/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--midnight)]/75 via-transparent to-transparent" />
         <div className="absolute inset-0 grain pointer-events-none" />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-20 md:px-10 md:pb-28">
+        <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-16 sm:pb-24 md:px-10 md:pb-28">
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.85 }}
-            className="eyebrow text-[color:var(--gold)]"
+            className="eyebrow text-[color:var(--gold)] drop-shadow-[0_1px_10px_rgba(8,12,30,0.85)]"
           >
-            {STUDIO_INFO.name} · Pune · {STUDIO_INFO.foundersDisplay}
+            JIT Design Studio · Pune
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               delay: 0.45,
-              duration: 1.05,
+              duration: 1.0,
               ease: [0.16, 0.84, 0.24, 1],
             }}
-            className="mt-6 max-w-5xl font-display text-[color:var(--champagne)] text-[2.75rem] leading-[1.02] sm:text-6xl md:text-7xl lg:text-[5.5rem] text-balance drop-shadow-[0_2px_24px_rgba(8,12,30,0.6)]"
+            className="mt-5 max-w-4xl font-display text-ivory text-[2.6rem] leading-[1.06] sm:text-6xl md:text-7xl lg:text-[5.25rem] text-balance drop-shadow-[0_2px_20px_rgba(8,12,30,0.65)]"
           >
             A home that feels like{" "}
-            <em className="not-italic shimmer-text">yours</em> from day one.
+            <em className="not-italic text-[color:var(--gold)]">yours</em> from day one.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.95 }}
-            className="mt-8 max-w-xl text-[color:var(--ivory)]/90 text-base md:text-lg leading-relaxed font-light drop-shadow-[0_1px_12px_rgba(8,12,30,0.5)]"
+            transition={{ delay: 0.85, duration: 0.9 }}
+            className="mt-6 max-w-lg text-[color:var(--ivory)]/92 text-base md:text-lg leading-relaxed font-light drop-shadow-[0_1px_12px_rgba(8,12,30,0.6)]"
           >
-            Residential and boutique commercial interiors in Pune—planned around
-            how you actually live, cook, gather, and unwind every single day.
+            Homes, kitchens and commercial interiors in Pune, planned around how
+            you use every room.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.15, duration: 0.85 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            transition={{ delay: 1.1, duration: 0.85 }}
+            className="mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 max-w-md sm:max-w-none"
           >
             <Link
               to="/portfolio"
-              className="group inline-flex items-center gap-3 bg-[color:var(--gold)] px-7 py-3.5 text-xs uppercase tracking-[0.28em] text-[color:var(--midnight)] transition-colors hover:bg-ivory"
+              className="group inline-flex items-center justify-center gap-3 bg-[color:var(--gold)] px-7 py-3.5 text-xs uppercase tracking-[0.26em] text-[color:var(--midnight)] transition-colors hover:bg-ivory"
             >
-              Explore Our Stories{" "}
+              View Our Work{" "}
               <ArrowUpRight
                 size={16}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -168,15 +168,9 @@ function Home() {
             </Link>
             <Link
               to="/quote"
-              className="inline-flex items-center gap-3 border border-[color:var(--gold)]/60 bg-[color:var(--midnight)]/35 backdrop-blur-sm px-7 py-3.5 text-xs uppercase tracking-[0.26em] text-ivory transition-colors hover:bg-[color:var(--gold)] hover:text-[color:var(--midnight)]"
+              className="inline-flex items-center justify-center gap-3 border border-[color:var(--gold)]/65 bg-[color:var(--midnight)]/45 backdrop-blur-sm px-7 py-3.5 text-xs uppercase tracking-[0.26em] text-ivory transition-colors hover:bg-[color:var(--gold)] hover:text-[color:var(--midnight)]"
             >
-              Get a 60-Sec Estimate
-            </Link>
-            <Link
-              to="/contact"
-              className="link-underline ml-1 text-xs uppercase tracking-[0.28em] text-ivory/85"
-            >
-              Talk to us
+              Get a Quote
             </Link>
           </motion.div>
         </div>
@@ -185,7 +179,7 @@ function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[color:var(--gold)]/70 text-[0.6rem] tracking-[0.5em] uppercase"
+          className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-[color:var(--gold)]/70 text-[0.6rem] tracking-[0.5em] uppercase"
         >
           Scroll
           <motion.span
@@ -196,26 +190,25 @@ function Home() {
         </motion.div>
       </section>
 
-      {/* ACT I — MANIFESTO + PROOF STRIP */}
+      {/* MANIFESTO + 3 PILLARS */}
       <section className="relative bg-ivory py-24 md:py-36">
         <div className="mx-auto max-w-[1300px] px-6 md:px-10">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-20">
             <Reveal className="lg:col-span-4 lg:col-start-1">
-              <p className="eyebrow">Act I · Philosophy</p>
+              <p className="eyebrow">Our Philosophy</p>
               <div className="gold-rule mt-6 w-16" />
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
-              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-[color:var(--midnight)] text-balance">
-                The difference between a decorated room and a{" "}
+              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.08] text-[color:var(--midnight)] text-balance">
+                Good rooms start with{" "}
                 <em className="not-italic text-[color:var(--gold-deep)]">
-                  lived-in home.
+                  how you live in them.
                 </em>
               </h2>
               <p className="mt-8 text-charcoal/85 text-lg leading-relaxed font-light max-w-xl">
-                Anyone can pick a trend from a catalogue. We start with what
-                happens in your space on an ordinary weekday—where keys land,
-                how morning light moves through the kitchen, and what deserves a
-                quiet place of honour.
+                We design homes and work spaces in Pune around real habits.
+                Where keys drop, how you cook, and how light falls in the
+                evening guide every drawing.
               </p>
               <Link
                 to="/studio"
@@ -244,7 +237,7 @@ function Home() {
         </div>
       </section>
 
-      {/* ACT II — SELECTED CASE STUDIES (ASYMMETRIC) */}
+      {/* SELECTED WORK */}
       <section className="relative bg-[color:var(--midnight)] py-28 md:py-36 text-ivory overflow-hidden">
         <div className="absolute inset-0 grain pointer-events-none opacity-60" />
         <div className="absolute inset-0 ambient-glow opacity-50" />
@@ -252,12 +245,10 @@ function Home() {
         <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-16 md:mb-20">
             <Reveal>
-              <p className="eyebrow text-[color:var(--gold)]">
-                Act II · Case Studies
-              </p>
-              <h2 className="mt-5 font-display text-5xl md:text-6xl text-balance">
-                Real spaces,{" "}
-                <em className="not-italic shimmer-text">told in full.</em>
+              <p className="eyebrow text-[color:var(--gold)]">Selected Work</p>
+              <h2 className="mt-5 font-display text-4xl md:text-6xl text-balance">
+                Recent projects in{" "}
+                <em className="not-italic shimmer-text">Pune.</em>
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
@@ -265,7 +256,7 @@ function Home() {
                 to="/portfolio"
                 className="link-underline text-xs uppercase tracking-[0.28em] text-[color:var(--gold)]"
               >
-                All case studies →
+                All projects →
               </Link>
             </Reveal>
           </div>
@@ -280,51 +271,26 @@ function Home() {
               />
             ))}
           </div>
-
-          {/* Kinetic marquee */}
-          <div className="relative mt-24 md:mt-32 overflow-hidden border-y border-[color:var(--gold)]/20 py-6">
-            <div className="flex marquee-track w-max gap-14 whitespace-nowrap">
-              {[
-                ..."Homes · Kitchens · Living rooms · Mandirs · Salons · Pune interiors".split(
-                  " · ",
-                ),
-                ..."Homes · Kitchens · Living rooms · Mandirs · Salons · Pune interiors".split(
-                  " · ",
-                ),
-                ..."Homes · Kitchens · Living rooms · Mandirs · Salons · Pune interiors".split(
-                  " · ",
-                ),
-              ].map((w, i) => (
-                <span
-                  key={i}
-                  className="font-display italic text-2xl md:text-4xl text-ivory/35 flex items-center gap-14"
-                >
-                  {w}
-                  <span className="text-[color:var(--gold)]">✦</span>
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* ACT III — REAL CRAFT DETAILS */}
+      {/* CRAFT DETAILS (CLEAN PHOTO CARDS) */}
       <section className="relative bg-ivory py-24 md:py-36">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-16">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-14 md:mb-16">
             <Reveal>
-              <p className="eyebrow">Act III · Executed Craft</p>
+              <p className="eyebrow">Craft Details</p>
               <h2 className="mt-4 font-display text-4xl md:text-5xl lg:text-6xl text-[color:var(--midnight)] text-balance max-w-2xl">
-                The details that{" "}
+                Built details from{" "}
                 <em className="not-italic text-[color:var(--gold-deep)]">
-                  stay with you.
+                  real homes.
                 </em>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="max-w-sm text-sm text-charcoal/75 font-light leading-relaxed">
-                Unstaged glimpses of real joinery, lighting, and storage we
-                built for Pune homes. Click any frame to inspect up close.
+              <p className="max-w-xs text-sm text-charcoal/75 font-light leading-relaxed">
+                Tap any photo to zoom in on lighting, joinery and storage we
+                built on site.
               </p>
             </Reveal>
           </div>
@@ -335,6 +301,7 @@ function Home() {
                 <button
                   type="button"
                   onClick={() => setActiveCraftIdx(idx)}
+                  aria-label={`Inspect ${detail.title}`}
                   className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)]"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-[color:var(--midnight)]">
@@ -347,22 +314,19 @@ function Home() {
                         detail.cropWatermark ? "object-top scale-[1.08]" : ""
                       }`}
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:var(--midnight)]/80 via-transparent to-transparent" />
-                    <span className="absolute top-3.5 right-3.5 grid h-8 w-8 place-items-center rounded-full border border-[color:var(--gold)]/45 bg-[color:var(--midnight)]/70 text-[color:var(--gold)] opacity-80 transition-opacity group-hover:opacity-100">
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:var(--midnight)]/85 via-transparent to-transparent" />
+                    <span className="absolute top-3.5 right-3.5 grid h-8 w-8 place-items-center rounded-full border border-[color:var(--gold)]/45 bg-[color:var(--midnight)]/70 text-[color:var(--gold)] opacity-85 transition-opacity group-hover:opacity-100">
                       <Expand size={13} />
                     </span>
-                    <div className="absolute bottom-4 left-4 right-4">
+                    <div className="absolute bottom-5 left-5 right-5">
                       <p className="eyebrow !text-[0.6rem] text-[color:var(--gold)]">
                         {detail.room}
                       </p>
-                      <h3 className="mt-1 font-display text-xl text-ivory leading-tight">
+                      <h3 className="mt-1.5 font-display text-xl text-ivory leading-tight">
                         {detail.title}
                       </h3>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm text-charcoal/80 font-light leading-relaxed">
-                    {detail.story}
-                  </p>
                 </button>
               </ImageCurtain>
             ))}
@@ -370,16 +334,16 @@ function Home() {
         </div>
       </section>
 
-      {/* ACT IV — STUDIO NOTES + GOOGLE REVIEWS */}
+      {/* STUDIO NOTES + GOOGLE REVIEWS */}
       <section className="relative bg-ivory pb-24 md:pb-36 overflow-hidden">
         <div className="mx-auto max-w-[1300px] px-6 md:px-10 border-t border-[color:var(--gold)]/20 pt-24 md:pt-28">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-14">
             <Reveal>
-              <p className="eyebrow">Act IV · Studio Notes</p>
+              <p className="eyebrow">Studio Notes</p>
               <h2 className="mt-5 font-display text-4xl md:text-5xl text-[color:var(--midnight)] text-balance max-w-2xl">
-                Six rules we bring into{" "}
+                Six habits we keep on{" "}
                 <em className="not-italic text-[color:var(--gold-deep)]">
-                  every room.
+                  every project.
                 </em>
               </h2>
             </Reveal>
@@ -389,7 +353,7 @@ function Home() {
                   06
                 </span>
                 <span className="h-px w-8 bg-[color:var(--gold)]" />
-                Principles from our notebook
+                From our notebook
               </div>
             </Reveal>
           </div>
@@ -401,13 +365,14 @@ function Home() {
               <span className="relative font-display text-[6rem] leading-none text-[color:var(--gold)]/75">
                 &ldquo;
               </span>
-              <blockquote className="relative -mt-8 font-display italic text-2xl md:text-4xl leading-[1.25] text-[color:var(--champagne)] text-balance max-w-3xl">
+              <blockquote className="relative -mt-8 font-display italic text-2xl md:text-4xl leading-[1.28] text-[color:var(--champagne)] text-balance max-w-3xl">
                 A place for keys by the door. A light where you read. Room for
-                two people to cook. Good homes begin with the small moments.
+                two people to cook. Start with the small things you use every
+                day.
               </blockquote>
               <figcaption className="relative mt-8 flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-[color:var(--gold)]">
                 <span className="h-px w-10 bg-[color:var(--gold)]/60" />
-                Studio Notebook · {STUDIO_INFO.foundersDisplay} · Pune
+                {STUDIO_INFO.foundersDisplay} · Pune
               </figcaption>
             </figure>
           </Reveal>
@@ -452,14 +417,14 @@ function Home() {
             </div>
           </Reveal>
 
-          {/* Honest Google Reviews Bridge */}
+          {/* Google Reviews Bridge */}
           <Reveal delay={0.12}>
-            <div className="mt-14 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-y border-[color:var(--gold)]/25 py-6">
+            <div className="mt-16 flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-y border-[color:var(--gold)]/25 py-6">
               <div>
-                <p className="eyebrow">Worked With Us in Pune?</p>
+                <p className="eyebrow">Google Reviews</p>
                 <p className="mt-1 text-sm text-charcoal/80 font-light">
-                  Read client experiences or share yours on our Google Maps
-                  profile.
+                  Read client feedback or leave a review on our Google Maps
+                  page.
                 </p>
               </div>
               <a
@@ -468,14 +433,14 @@ function Home() {
                 rel="noreferrer"
                 className="inline-flex shrink-0 items-center gap-2 border border-[color:var(--royal)]/40 px-6 py-3 text-xs uppercase tracking-[0.24em] text-[color:var(--royal)] hover:bg-[color:var(--royal)] hover:text-ivory transition-colors"
               >
-                Google Maps &amp; Reviews <ExternalLink size={13} />
+                Open Google Maps <ExternalLink size={13} />
               </a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ACT V — CLOSING CTA */}
+      {/* CLOSING CTA */}
       <section className="relative overflow-hidden bg-[color:var(--royal)] text-ivory">
         <div className="absolute inset-0 opacity-30">
           <img
@@ -491,32 +456,27 @@ function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--midnight)] via-[color:var(--midnight)]/85 to-[color:var(--royal)]/40" />
         <div className="relative mx-auto max-w-[1300px] px-6 md:px-10 py-28 md:py-40">
           <Reveal>
-            <p className="eyebrow text-[color:var(--gold)]">
-              Act V · Begin Your Project
-            </p>
+            <p className="eyebrow text-[color:var(--gold)]">Start a Project</p>
             <h2 className="mt-6 font-display text-4xl md:text-6xl lg:text-7xl text-balance max-w-3xl">
               Tell us what your space{" "}
-              <em className="not-italic text-[color:var(--gold)]">
-                needs to become.
-              </em>
+              <em className="not-italic text-[color:var(--gold)]">needs.</em>
             </h2>
-            <p className="mt-8 max-w-xl text-ivory/75 text-lg leading-relaxed font-light">
-              Planning a full home renovation, a commercial studio, or starting
-              with a bare flat? Check a preliminary estimate in 60 seconds or
-              sit down with us in Dhankawadi.
+            <p className="mt-8 max-w-lg text-ivory/80 text-lg leading-relaxed font-light">
+              Share your flat size and scope for a quick estimate, or meet us at
+              our studio in Dhankawadi.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <Link
                 to="/quote"
                 className="group inline-flex items-center gap-3 bg-[color:var(--gold)] px-7 py-3.5 text-xs uppercase tracking-[0.28em] text-[color:var(--midnight)] hover:bg-ivory transition-colors"
               >
-                Get an Instant Estimate <ArrowUpRight size={16} />
+                Get a Quote <ArrowUpRight size={16} />
               </Link>
               <Link
                 to="/contact"
                 className="link-underline text-xs uppercase tracking-[0.28em] text-ivory/85"
               >
-                Schedule a Consultation
+                Schedule a Visit
               </Link>
             </div>
           </Reveal>
@@ -543,11 +503,11 @@ function StoryCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 48 }}
+      initial={{ opacity: 0, y: 44 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
-        duration: 1.05,
+        duration: 1.0,
         delay: (index % 2) * 0.1,
         ease: [0.16, 0.84, 0.24, 1],
       }}
@@ -582,12 +542,12 @@ function StoryCard({
               <h3 className="mt-2.5 font-display text-2xl sm:text-3xl md:text-4xl text-ivory leading-tight">
                 {project.title}
               </h3>
-              <p className="mt-2.5 text-sm md:text-base text-ivory/75 font-light leading-relaxed line-clamp-2">
+              <p className="hidden sm:block mt-2.5 text-sm md:text-base text-ivory/78 font-light leading-relaxed line-clamp-2">
                 {project.hook}
               </p>
             </div>
             <span className="hidden sm:inline-flex shrink-0 items-center gap-2 border border-[color:var(--gold)]/50 bg-[color:var(--midnight)]/55 backdrop-blur-sm px-4 py-2 text-[0.65rem] uppercase tracking-[0.26em] text-[color:var(--gold)] transition-colors group-hover:bg-[color:var(--gold)] group-hover:text-[color:var(--midnight)]">
-              Read Story <ArrowUpRight size={13} />
+              View Project <ArrowUpRight size={13} />
             </span>
           </div>
         </div>

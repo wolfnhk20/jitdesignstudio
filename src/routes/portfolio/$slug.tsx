@@ -38,7 +38,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
       ],
       meta: [
         {
-          title: `${project.title} — Pune Interior Case Study | JIT Design Studio`,
+          title: `${project.title} | Pune Case Study | JIT Design Studio`,
         },
         { name: "description", content: project.summary },
         {

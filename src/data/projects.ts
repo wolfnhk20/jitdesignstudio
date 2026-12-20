@@ -68,16 +68,16 @@ export const PROJECTS: CaseStudy[] = [
     quoteType: "workspace",
     cover: IMG.image26,
     coverAlt:
-      "Bridal makeup suite with baroque gold mirrors, crystal chandeliers and floating vanity at RV Salon Studio in Pune",
-    hook: "Two distinct atmospheres—a regal bridal suite and a sculptural hair studio—choreographed under one roof.",
+      "Bridal makeup suite with gold mirrors, crystal chandeliers and floating vanity at RV Salon Studio in Pune",
+    hook: "A bridal makeup suite and a modern hair studio built under one roof.",
     summary:
-      "A boutique Pune salon balancing intimate bridal calm with the energy of an everyday hair and nail studio.",
+      "A boutique salon in Pune pairing warm bridal privacy with a bright, practical styling floor.",
     brief:
-      "Rutu Makeover needed a single commercial space in Pune capable of hosting brides during unhurried morning preparations while running a busy hair, styling, and nail floor right next door.",
+      "Rutu Makeover wanted one Pune space that could host brides getting ready in the morning while running a busy hair and nail floor next door.",
     challenge:
-      "Fitting three distinct client experiences—bridal vanity, active styling stations, and a welcoming waiting bar—into a compact footprint without letting clutter or equipment dominate the mood.",
+      "We had to fit three areas (bridal vanity, active styling chairs, and a waiting lounge) into a tight layout without making the rooms feel crowded.",
     solution:
-      "We divided the plan into two unmistakable visual chapters. The bridal suite wears deep royal navy, baroque gold mirrors, and warm crystal chandeliers. The main salon floor shifts to sculptural ivory 3D wave paneling, arched LED styling mirrors, cognac leather chairs, and a matte black steel retail frame above custom patterned storage.",
+      "We gave each zone its own mood. The bridal room uses deep navy walls, gold-framed mirrors, and warm crystal chandeliers. The main salon switches to textured white wave walls, arched LED mirrors, cognac chairs, and a black steel shelf mounted above closed storage.",
     materials: [
       "Royal Navy Matte",
       "Carved Antique Gold",
@@ -91,7 +91,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "01",
         title: "The Bridal Makeup Suite",
         narrative:
-          "Framed by a full-length floating vanity with concealed drawers, five baroque gold mirrors pair with warm wall sconces and crystal chandeliers so makeup tones read accurately while feeling quietly celebratory.",
+          "Five gold-framed mirrors sit above a floating vanity with hidden drawers. Warm wall sconces and chandeliers help makeup shades read true to life.",
         images: [
           {
             src: FULL.image26,
@@ -119,7 +119,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "02",
         title: "The Hair & Nail Studio",
         narrative:
-          "Behind the bridal suite, crisp arched LED mirrors sit flush against textured ivory wave paneling. Deep cognac chairs and patterned blue-grey cabinetry ground the room, while a curved steel-and-glass shelf organizes products cleanly off the floor.",
+          "Arched LED mirrors mount straight onto textured white wave panels. Cognac chairs and patterned cabinets ground the floor, while a curved steel rack keeps products off the counters.",
         images: [
           {
             src: FULL.image08,
@@ -139,7 +139,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "03",
         title: "The Waiting Lounge & Nail Bar",
         narrative:
-          "A scalloped teal velvet loveseat and sculpted ottoman anchor the arrival zone, paired with a circular wall-mounted nail lacquer display and custom RV Studio signage.",
+          "A scalloped teal velvet loveseat and matching ottoman greet guests at the door, beside a round wall rack for nail polish and custom RV Studio lettering.",
         images: [
           {
             src: FULL.image07,
@@ -161,15 +161,15 @@ export const PROJECTS: CaseStudy[] = [
     cover: IMG.image32,
     coverAlt:
       "Living room with warm timber slat soffit, slate-blue TV wall and backlit Maratha arch console in Pune",
-    hook: "A contemporary Pune home anchored by a backlit Rajmudra arch and a gold-engraved family Mandir.",
+    hook: "A modern Pune flat with a backlit Rajmudra arch and a carved family Mandir.",
     summary:
-      "Warm modern residential planning rooted in Maharashtrian craft, devotional stillness, and layered evening lighting.",
+      "Warm wood, soft cove lighting, and Maharashtrian heritage pieces built into a practical family home.",
     brief:
-      "A Pune family wanted a serene, modern home that still felt unmistakably theirs—honoring their reverence for Chhatrapati Shivaji Maharaj and giving daily prayer a dignified architectural niche.",
+      "This Pune family wanted a clean, modern flat that still reflected their roots. They asked for a proud place for Chhatrapati Shivaji Maharaj and a dedicated Mandir for daily prayer.",
     challenge:
-      "Integrating bold cultural iconography and generous closed storage into a clean apartment envelope so the living hall stayed airy, calm, and cohesive after dark.",
+      "We needed room for strong cultural pieces and plenty of closed storage without making the living hall feel heavy or busy.",
     solution:
-      "We paired a walnut-slat soffit and cove-lit ceiling with a faceted slate-blue TV unit, keeping electronics tidy on a floating white console. Beside it, a custom Maratha arch frames a backlit Rajmudra plaque above geometric white-and-brass cabinetry, complemented by a stone-textured Ganesh Mandir and an angular LED headboard in the master suite.",
+      "We lined one side of the ceiling in walnut slats and kept the TV wall calm in faceted slate blue. Next to it, a custom arch console holds a backlit Rajmudra plaque above white and brass cabinets. A stone-textured Mandir sits tucked in its own lit alcove.",
     materials: [
       "Walnut Timber Slats",
       "Slate-Blue Faceted Paneling",
@@ -183,7 +183,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "01",
         title: "Entry & Brass Jaali Foyer",
         narrative:
-          "A geometric brass jaali safety door sets the tone before you even step inside. Just past the threshold, a compact under-lit foyer unit handles footwear, bags, and evening keys without narrowing the entry passage.",
+          "A geometric brass jaali safety door leads past a compact under-lit cabinet for shoes, bags, and keys.",
         images: [
           {
             src: FULL.image11,
@@ -195,7 +195,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "02",
         title: "Living Hall & Rajmudra Arch",
         narrative:
-          "Warm cove lighting glides along a crisp recessed ceiling while walnut slats define the side gallery. The custom arch console becomes the emotional anchor of the room, glowing softly behind the Rajmudra seal.",
+          "Warm cove lighting runs along the recessed ceiling while walnut slats frame the side wall. The custom arch console stands at the center with a soft backlit glow behind the Rajmudra seal.",
         images: [
           {
             src: FULL.image32,
@@ -227,7 +227,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "03",
         title: "The Engraved Family Mandir",
         narrative:
-          "Carved into a quiet alcove, a matte stone-textured backdrop holds a metallic gold Ganesh shloka flanked by slim recessed ledges and warm vertical cove light—creating instant stillness without visual noise.",
+          "Inside a quiet corner, a stone-textured panel holds a gold Ganesh shloka between slim lit shelves for diyas and idols.",
         images: [
           {
             src: FULL.image17,
@@ -240,7 +240,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "04",
         title: "The Master Bedroom",
         narrative:
-          "Diagonal light bands slice across marble-veined and matte white wall paneling behind the bed, echoing the ceiling linear strips. A slim full-height lit dressing mirror sits tucked cleanly beside the floating bedside ledge.",
+          "Diagonal light strips cut across marble-veined and white wall panels behind the bed, matching the ceiling lights. A slim full-height lit mirror fits right beside the bedside ledge.",
         images: [
           {
             src: FULL.image09,
@@ -263,15 +263,15 @@ export const PROJECTS: CaseStudy[] = [
     cover: IMG.image19,
     coverAlt:
       "Bedroom with sage green and warm oak sliding wardrobes wrapped over the door and 3D wave headboard wall",
-    hook: "Floor-to-ceiling sage wardrobes, rose-gold accents, and a compact Indian kitchen built around daily cooking.",
+    hook: "Sage wardrobes, warm bedroom lighting, and an Indian kitchen made for daily cooking.",
     summary:
-      "Practical storage and calm color palettes tailored to how a modern Pune family sleeps, works, and cooks every day.",
+      "Smart vertical storage and calm colours built for a busy Pune family flat.",
     brief:
-      "With compact urban room proportions, every square foot had to carry serious storage—from full-height wardrobes and bedside charging to an efficient kitchen where spices and daily utensils stay within reach.",
+      "With standard city room sizes, every wall had to store a lot. The family wanted full-height wardrobes, clean bedsides, and a kitchen where everyday spices stay close at hand.",
     challenge:
-      "Maximizing vertical storage in both bedrooms and the L-shaped kitchen without making the apartment feel cramped, dark, or boxed in by heavy carpentry.",
+      "Adding deep storage to both bedrooms and an L-shaped kitchen without boxing the rooms in or blocking light.",
     solution:
-      "In the master suite, matte sage sliding doors blend smoothly with warm oak lofts wrapped over the doorway. The second bedroom balances deep teal upholstery against rose-gold mirror strips and floating under-bed glow. In the kitchen, cashmere high-gloss cabinets meet tinted black glass lift-ups and lit open spice ledges right above the hob.",
+      "We wrapped the master loft over the doorway and picked sliding sage doors to save walking space. The second bedroom pairs a teal velvet headboard with rose-gold mirror strips. In the kitchen, glossy drawers sit below tinted glass cabinets and lit open spice shelves.",
     materials: [
       "Matte Sage Laminate",
       "Warm Oak Veneer",
@@ -285,7 +285,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "01",
         title: "Sage & Oak Master Suite",
         narrative:
-          "By wrapping the overhead loft cleanly across the doorway and choosing sliding shutters in muted sage green, the room gained substantial storage while keeping generous floor clearance beside the bed.",
+          "Wrapping the overhead loft across the doorway adds storage while sliding sage shutters keep the walkway clear beside the bed.",
         images: [
           {
             src: FULL.image19,
@@ -301,7 +301,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "02",
         title: "Teal & Rose-Gold Bedroom",
         narrative:
-          "Vertical rose-gold mirror strips brighten a chevron-grooved grey backdrop above a deep teal upholstered headboard. Hidden under-bed LED lighting and a built-in dressing mirror cabinet bring warmth after dark.",
+          "Rose-gold mirror strips catch light on the grooved grey wall above the teal headboard. Warm LEDs under the bed frame soften the room at night.",
         images: [
           {
             src: FULL.image21,
@@ -317,7 +317,7 @@ export const PROJECTS: CaseStudy[] = [
         no: "03",
         title: "Compact Indian Modular Kitchen",
         narrative:
-          "Designed around everyday Indian cooking: soft-close drawer stacks below, tinted black glass overhead cabinets that hide clutter, loft storage right up to the ceiling, and illuminated open masala ledges directly over the counter.",
+          "Built for daily Indian cooking: soft-close drawers below, tinted glass wall units above, ceiling-height lofts, and open lit masala shelves over the counter.",
         images: [
           {
             src: FULL.image24,
@@ -336,47 +336,47 @@ export const PROJECTS: CaseStudy[] = [
 export const CRAFT_DETAILS: CraftDetail[] = [
   {
     id: "wave-ribbon-wall",
-    title: "Sculptural Wave & Ribbon Light",
+    title: "Wave Panel & Ribbon Light",
     room: "Living Wall",
     src: IMG.image30,
     full: FULL.image30,
-    alt: "Walnut-framed 3D wave wall panels with sculptural curved warm LED sconces and timber soffit",
+    alt: "Walnut-framed 3D wave wall panels with curved warm LED sconces and timber soffit",
     story:
-      "Walnut-framed 3D wave panels flank a clean gallery frame, washed by curved ribbon sconces under a matching timber soffit.",
+      "Walnut-framed wave panels sit beside a clean centre frame, lit by curved wall sconces under a matching timber ceiling strip.",
     projectSlug: "maratha-heritage-residence",
   },
   {
     id: "engraved-mandir",
-    title: "The Engraved Family Mandir",
-    room: "Sacred Niche",
+    title: "The Engraved Mandir",
+    room: "Prayer Corner",
     src: IMG.image17,
     full: FULL.image17,
     alt: "Stone-textured backlit family Mandir with gold engraved Sanskrit shloka",
     story:
-      "A metallic gold Ganesh shloka floats on matte stone laminate, framed by recessed cove lighting and symmetrical diya ledges.",
+      "A gold Ganesh shloka on matte stone laminate, framed by warm cove light and slim shelves for diyas.",
     cropWatermark: true,
     projectSlug: "maratha-heritage-residence",
   },
   {
     id: "spice-ledge-kitchen",
-    title: "Within Arm's Reach",
+    title: "Lit Spice Ledges",
     room: "Indian Kitchen",
     src: IMG.image24,
     full: FULL.image24,
     alt: "Modular kitchen with illuminated open spice ledges beneath tinted black glass cabinets",
     story:
-      "Illuminated open spice shelves tuck directly beneath tinted glass cabinets—keeping daily masalas visible without crowding the counter.",
+      "Open lit shelves tuck right below the upper cabinets so daily masala jars stay visible and off the counter.",
     projectSlug: "sage-teal-apartment",
   },
   {
     id: "brass-jaali-foyer",
-    title: "The First Impression",
+    title: "Brass Jaali Entry",
     room: "Entry Foyer",
     src: IMG.image11,
     full: FULL.image11,
     alt: "Geometric brass jaali safety door beside an illuminated entry foyer console",
     story:
-      "A geometric brass jaali door opens onto a compact, under-lit foyer console designed to catch keys, bags, and shoes at the threshold.",
+      "A patterned brass jaali door opens onto an under-lit cabinet built for keys, bags, and shoes.",
     projectSlug: "maratha-heritage-residence",
   },
 ];
@@ -386,37 +386,37 @@ export const STUDIO_NOTES: StudioNote[] = [
     no: "01",
     title: "The Entry",
     area: "Everyday storage",
-    note: "If keys always land on the dining table, the foyer needs a better home for them.",
+    note: "If keys land on the dining table, the foyer needs a spot for them.",
   },
   {
     no: "02",
     title: "The Kitchen",
     area: "Cooking flow",
-    note: "A kitchen works when what you cook with every morning is always within arm's reach.",
+    note: "Keep what you cook with every morning within arm's reach.",
   },
   {
     no: "03",
     title: "Existing Pieces",
     area: "Room planning",
-    note: "Measure the furniture you love before drawing anything you plan to buy.",
+    note: "Measure the furniture you love before buying anything new.",
   },
   {
     no: "04",
     title: "Lighting",
     area: "After dark",
-    note: "One bright ceiling light never does everything—layer light for reading, cooking, and calm.",
+    note: "One bright ceiling light cannot do it all. Layer lights for reading, cooking, and rest.",
   },
   {
     no: "05",
-    title: "Circulation",
+    title: "Walking Room",
     area: "Space to move",
-    note: "Leave generous room around the sofa; a great layout still lets people move freely.",
+    note: "Leave room around the sofa so people can walk past easily.",
   },
   {
     no: "06",
     title: "Bathrooms",
     area: "Daily routines",
-    note: "Design vanity storage for what you use every morning, not just what photographs well.",
+    note: "Plan vanity storage for what you use every morning, not just for photos.",
   },
 ];
 

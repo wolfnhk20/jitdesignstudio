@@ -38,7 +38,7 @@ export const Route = createFileRoute("/portfolio/")({
       {
         name: "description",
         content:
-          "Read full interior design case studies from Pune by Abhijeet & Anjali Raut—covering commercial salons, full homes, custom Mandirs, and modular Indian kitchens.",
+          "Read interior design case studies from Pune by Abhijeet & Anjali Raut, covering salons, full homes, custom Mandirs, and modular Indian kitchens.",
       },
       {
         property: "og:title",
@@ -98,9 +98,8 @@ function PortfolioIndex() {
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-4 self-end">
             <p className="text-ivory/75 leading-relaxed font-light">
-              Explore our executed Pune residences and commercial studios—from
-              the client brief and challenges to the exact materials and lighting
-              chosen on site.
+              Explore our Pune homes and commercial studios, from the client
+              brief to the materials and lighting built on site.
             </p>
           </Reveal>
         </div>
@@ -252,8 +251,8 @@ function PortfolioIndex() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="max-w-sm text-sm text-ivory/70 font-light leading-relaxed">
-                Tap any frame to inspect real executed details—from engraved
-                Mandirs to everyday Indian kitchen storage.
+                Tap any frame to look closer at custom Mandirs, wall panels, and
+                everyday kitchen storage.
               </p>
             </Reveal>
           </div>

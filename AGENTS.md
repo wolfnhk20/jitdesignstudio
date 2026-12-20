@@ -59,9 +59,9 @@ src/
 - `--champagne`: lighter warm neutral
 - `--charcoal`: text color
 
-**Typography** (loaded from Google Fonts in `src/routes/__root.tsx`):
-- Display: "Bodoni Moda" (editorial serif)
-- UI: "Montserrat" (geometric sans)
+**Typography** (intentional system serif/sans fallback stack, no thin Google Fonts loaded over photography):
+- Display: `font-display` (classic serif fallback)
+- UI: `font-sans` (system sans-serif fallback)
 
 **Motion Language**:
 - Easing: `[0.16, 0.84, 0.24, 1]` (cinematic ease-out)

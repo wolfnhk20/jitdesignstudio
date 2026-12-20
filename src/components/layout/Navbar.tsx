@@ -32,7 +32,7 @@ export function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-[color:var(--midnight)]/85 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
+          : "bg-gradient-to-b from-[color:var(--midnight)]/80 via-[color:var(--midnight)]/40 to-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 md:px-10 md:py-5">
@@ -46,7 +46,7 @@ export function Navbar() {
               <span className="mx-1.5 text-[color:var(--gold)]/40">·</span>
               <span className="font-light italic tracking-wide normal-case text-ivory/90">Design Studio</span>
             </span>
-            <span className="eyebrow mt-1.5 !text-[0.5rem] sm:!text-[0.55rem] !tracking-[0.4em] text-[color:var(--gold)]/70">
+            <span className="eyebrow mt-1.5 !text-[0.5rem] sm:!text-[0.55rem] !tracking-[0.4em] text-[color:var(--gold)]/90">
               Pune · Est. Interiors
             </span>
           </span>

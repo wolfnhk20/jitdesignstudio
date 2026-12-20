@@ -218,7 +218,7 @@ function getClientEmailHTML(data: ContactFormData): string {
               </table>
 
               <p style="margin: 30px 0 0; font-size: 15px; line-height: 1.6; color: #5a5a5a; font-style: italic;">
-                — The JIT Design Studio Team
+                The JIT Design Studio Team
               </p>
             </td>
           </tr>
@@ -260,7 +260,7 @@ Phone: +91 96573 39991
 Email: contact@jitdesignstudio.in
 Location: Dhankawadi, Pune
 
-— The JIT Design Studio Team
+The JIT Design Studio Team
 
 JIT Design Studio
 Dhankawadi, Pune, Maharashtra 411043

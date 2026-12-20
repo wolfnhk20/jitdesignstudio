@@ -138,20 +138,19 @@ function Studio() {
             className="lg:col-span-7 lg:col-start-6 space-y-7 text-charcoal/85 text-lg leading-[1.75] font-light"
           >
             <p className="font-display text-3xl md:text-4xl text-[color:var(--royal)] not-italic leading-[1.2]">
-              Every project stays directly with us—from the first site visit to
-              the day you unlock the door.
+              Every project stays directly with us, from the first site visit to
+              handover day.
             </p>
             <p>
-              A home has to work on a busy Tuesday as effortlessly as it feels
-              when guests arrive. We ask how you use each room, what you need to
-              store, and which pieces already carry memory. Those answers shape
+              A home needs to work on a busy Tuesday as well as it does when
+              guests come over. We ask how you use each room, what you need to
+              store, and which pieces you want to keep. Those answers guide
               every drawing.
             </p>
             <p>
-              Some commissions begin with an empty builder flat; others transform
-              a kitchen or commercial studio that has outgrown its layout. Either
-              way, we stay transparent about materials, timelines, carpentry, and
-              budget so you never feel left in the dark.
+              Some projects start with an empty flat. Others rework a kitchen or
+              salon that outgrew its layout. Either way, we keep timelines,
+              materials, and costs clear so nothing catches you off guard.
             </p>
           </Reveal>
         </div>
@@ -171,9 +170,9 @@ function Studio() {
               <em className="not-italic shimmer-text">proven on site.</em>
             </h2>
             <p className="mt-5 text-ivory/75 font-light leading-relaxed">
-              True finish quality happens between drawings and handover—checking
-              cove lighting lines, moulding symmetry, and carpentry joints in
-              person.
+              Good finish quality happens between drawings and handover. We
+              check cove light lines, wall mouldings, and carpentry joints on
+              site.
             </p>
           </Reveal>
 
@@ -290,7 +289,7 @@ function Studio() {
                 easier.&rdquo;
               </p>
               <p className="mt-4 text-xs uppercase tracking-[0.3em] text-charcoal/60">
-                — {STUDIO_INFO.foundersDisplay}
+                {STUDIO_INFO.foundersDisplay}
               </p>
             </div>
           </ImageCurtain>

@@ -50,7 +50,7 @@ const SERVICES: Array<{
     img: IMG.image24,
     tagline: "Storage that earns its space",
     summary:
-      "We plan kitchens around Indian cooking routines and wardrobes around what you actually own—down to lighting, hardware, and daily reach.",
+      "We plan kitchens around Indian cooking routines and wardrobes around what you own, down to lighting, hardware, and daily reach.",
     bullets: [
       "Kitchen layouts",
       "Walk-ins & wardrobes",
@@ -139,17 +139,6 @@ const PROCESS = [
     "We check the finished space together and help you settle in.",
   ],
 ] as const;
-
-const MARQUEE = [
-  "Full homes",
-  "Crafted in Pune",
-  "Kitchens",
-  "Turnkey",
-  "Wardrobes",
-  "Salons & studios",
-  "Bedrooms",
-  "Everyday living",
-];
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home", path: "/" },
@@ -262,21 +251,6 @@ function Services() {
               </span>
             </div>
           </Reveal>
-        </div>
-
-        {/* Marquee ribbon */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden border-y border-[color:var(--gold)]/20 bg-[color:var(--midnight)]/60 backdrop-blur-sm py-4">
-          <div className="flex marquee-track w-max gap-12 whitespace-nowrap">
-            {[...MARQUEE, ...MARQUEE, ...MARQUEE].map((w, i) => (
-              <span
-                key={i}
-                className="font-display italic text-2xl md:text-3xl text-ivory/40 flex items-center gap-12"
-              >
-                {w}
-                <span className="text-[color:var(--gold)]">✦</span>
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
