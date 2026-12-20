@@ -3,15 +3,39 @@ import { useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { StudioSidebar } from "@/components/layout/StudioSidebar";
 import { useQuoteForm } from "@/hooks/useQuoteForm";
+import type { ProjectType } from "@/lib/estimate";
 import { QuoteProgress } from "@/components/quote/QuoteProgress";
 import { QuoteStep1 } from "@/components/quote/QuoteStep1";
 import { QuoteStep2 } from "@/components/quote/QuoteStep2";
 import { QuoteStep3 } from "@/components/quote/QuoteStep3";
 import { QuoteSuccess } from "@/components/quote/QuoteSuccess";
+import { STUDIO_INFO } from "@/data/studio";
+import { buildBreadcrumbSchema } from "@/lib/seo";
+
+const VALID_PROJECT_TYPES: ProjectType[] = [
+  "full-home",
+  "single-room",
+  "kitchen",
+  "bath",
+  "workspace",
+  "consultation",
+];
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Get a Quote", path: "/quote" },
+]);
 
 export const Route = createFileRoute("/quote")({
+  validateSearch: (search: Record<string, unknown>): { type?: ProjectType } => {
+    const raw = search.type;
+    if (typeof raw === "string" && VALID_PROJECT_TYPES.includes(raw as ProjectType)) {
+      return { type: raw as ProjectType };
+    }
+    return {};
+  },
   head: () => ({
-    links: [{ rel: "canonical", href: "https://jitdesignstudio.in/quote" }],
+    links: [{ rel: "canonical", href: `${STUDIO_INFO.domain}/quote` }],
     meta: [
       { title: "Get an Interior Design Estimate in Pune | JIT Design Studio" },
       {
@@ -19,7 +43,10 @@ export const Route = createFileRoute("/quote")({
         content:
           "Tell us about your space, scope and budget to get a preliminary interior design estimate from JIT Design Studio in Pune.",
       },
-      { property: "og:title", content: "Get an Interior Design Estimate in Pune | JIT Design Studio" },
+      {
+        property: "og:title",
+        content: "Get an Interior Design Estimate in Pune | JIT Design Studio",
+      },
       {
         property: "og:description",
         content: "Share your project details and see a preliminary estimate.",
@@ -30,9 +57,10 @@ export const Route = createFileRoute("/quote")({
 });
 
 function QuotePage() {
+  const search = Route.useSearch();
   const [showSuccess, setShowSuccess] = useState(false);
   const [honeypot, setHoneypot] = useState("");
-  const quoteForm = useQuoteForm();
+  const quoteForm = useQuoteForm(search.type);
 
   const {
     currentStep,
@@ -58,6 +86,11 @@ function QuotePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbSchema }}
+      />
+
       {/* Hero Section */}
       <section className="relative pt-44 pb-20 md:pt-56 md:pb-28 bg-[color:var(--midnight)] text-ivory overflow-hidden">
         <div className="absolute inset-0 ambient-glow opacity-70" />
@@ -67,13 +100,16 @@ function QuotePage() {
             <p className="eyebrow text-[color:var(--gold)]">Get a Quote</p>
             <h1 className="mt-6 font-display text-5xl md:text-7xl leading-[1.02] text-balance">
               Tell us about the space
-              <em className="not-italic text-[color:var(--gold)]"> you want to change.</em>
+              <em className="not-italic text-[color:var(--gold)]">
+                {" "}
+                you want to change.
+              </em>
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-4 self-end">
             <p className="text-ivory/70 leading-relaxed font-light">
-              Share the basics of your project and see a preliminary estimate. We&apos;ll review
-              the details with you before any work begins.
+              Share the basics of your project and see a preliminary estimate.
+              We&apos;ll review the details with you before any work begins.
             </p>
           </Reveal>
         </div>

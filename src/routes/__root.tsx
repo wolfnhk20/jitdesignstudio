@@ -11,26 +11,12 @@ import appCss from "../styles.css?url";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { STUDIO_INFO } from "@/data/studio";
+import { buildLocalBusinessSchema } from "@/lib/seo";
+import { IMG } from "@/lib/images";
 
-const localBusinessSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${STUDIO_INFO.domain}/#studio`,
-  name: STUDIO_INFO.name,
-  url: `${STUDIO_INFO.domain}/`,
-  telephone: STUDIO_INFO.phoneDisplay,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: STUDIO_INFO.address.street,
-    addressLocality: STUDIO_INFO.address.city,
-    addressRegion: STUDIO_INFO.address.region,
-    postalCode: STUDIO_INFO.address.postalCode,
-    addressCountry: STUDIO_INFO.address.country,
-  },
-  areaServed: { "@type": "City", name: "Pune" },
-  sameAs: [STUDIO_INFO.instagramUrl],
-});
+const localBusinessSchema = buildLocalBusinessSchema();
 
 function NotFoundComponent() {
   return (
@@ -114,22 +100,34 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "JIT Design Studio plans homes, kitchens and commercial interiors in Pune around the people who use them.",
+          "JIT Design Studio by Abhijeet & Anjali Raut designs homes, kitchens and commercial interiors in Pune around the people who use them.",
       },
       { name: "author", content: STUDIO_INFO.name },
-      { property: "og:title", content: "Interior Designers in Pune | JIT Design Studio" },
+      { property: "og:site_name", content: STUDIO_INFO.name },
+      { property: "og:locale", content: "en_IN" },
+      {
+        property: "og:title",
+        content: "Interior Designers in Pune | JIT Design Studio",
+      },
       {
         property: "og:description",
-        content: "Explore homes and interiors designed by JIT Design Studio in Pune.",
+        content:
+          "Explore story-driven homes and commercial interiors designed by JIT Design Studio in Pune.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: IMG.hero },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: IMG.hero },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://images.unsplash.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Montserrat:wght@300;400;500;600&display=swap",
@@ -155,7 +153,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: localBusinessSchema }}
         />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-QVE9K1KKBQ"></script>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-QVE9K1KKBQ"
+        ></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-QVE9K1KKBQ');`,
@@ -173,6 +174,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main className="min-h-screen">
         <Outlet />

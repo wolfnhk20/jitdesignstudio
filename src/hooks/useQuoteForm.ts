@@ -8,6 +8,7 @@ import { useForm, UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
+  type ProjectType,
   type QuoteFormData,
   type EstimateResult,
   calculateEstimate,
@@ -114,7 +115,7 @@ export interface UseQuoteFormReturn {
 /**
  * Multi-step quote form hook
  */
-export function useQuoteForm(): UseQuoteFormReturn {
+export function useQuoteForm(initialProjectType?: ProjectType): UseQuoteFormReturn {
   const [currentStep, setCurrentStep] = useState<FormStep>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
@@ -130,7 +131,7 @@ export function useQuoteForm(): UseQuoteFormReturn {
       email: "",
       phone: "",
       location: "",
-      projectType: "full-home",
+      projectType: initialProjectType ?? "full-home",
       bhk: 2,
       carpetArea: 1000,
       timeline: "flexible",

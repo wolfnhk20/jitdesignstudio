@@ -6,6 +6,12 @@ import { StudioSidebar } from "@/components/layout/StudioSidebar";
 import { motion } from "framer-motion";
 import { sendContactEmail } from "@/server/contact";
 import { STUDIO_INFO } from "@/data/studio";
+import { buildBreadcrumbSchema } from "@/lib/seo";
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+]);
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -75,6 +81,11 @@ function Contact() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbSchema }}
+      />
+
       {/* Hero Section */}
       <section className="relative pt-44 pb-20 md:pt-56 md:pb-28 bg-[color:var(--midnight)] text-ivory overflow-hidden">
         <div className="absolute inset-0 ambient-glow opacity-70" />
