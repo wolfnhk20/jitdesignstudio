@@ -10,6 +10,11 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
       server: { entry: "server" },
+      pages: [
+        { path: "/portfolio/rv-salon-studio" },
+        { path: "/portfolio/maratha-heritage-residence" },
+        { path: "/portfolio/sage-teal-apartment" },
+      ],
       prerender: {
         enabled: true,
         autoStaticPathsDiscovery: true,
