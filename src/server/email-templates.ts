@@ -35,7 +35,7 @@ export function getClientEmailHTML(
                 JIT · <em style="font-style: italic; font-weight: 300;">Design Studio</em>
               </h1>
               <p style="margin: 10px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3em; color: rgba(233, 193, 118, 0.7);">
-                Pune · Est. Interiors
+                Pune · Interiors
               </p>
             </td>
           </tr>
@@ -158,7 +158,7 @@ export function getClientEmailText(
 ): string {
   return `
 JIT DESIGN STUDIO
-Pune · Est. Interiors
+Pune · Interiors
 
 Thank you, ${data.name}!
 
